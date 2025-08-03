@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Debt } from '../../interfaces';
 import './DebtsTable.scss';
+import { formatDate } from '../../utils/formatDate';
 
 interface DebtsTableProps {
 	debtsList: Debt[];
@@ -28,11 +29,11 @@ const DebtsTable: React.FC<DebtsTableProps> = ({ debtsList }) => {
 			</thead>
 			<tbody>
 				{debtsList.map((debt) => (
-					<tr>
+					<tr key={debt.Id}>
 						<td>{debt.Name}</td>
 						<td>{debt.NIP}</td>
 						<td>{debt.Value}</td>
-						<td>{debt.Date}</td>
+						<td>{`${formatDate(debt.Date)}`}</td>
 					</tr>
 				))}
 			</tbody>

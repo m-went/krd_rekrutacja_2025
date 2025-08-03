@@ -7,9 +7,14 @@
 	width: 100%;
 	padding: 50px;
 	background-color: $darkBlue;
-	gap: 10px;
 
-	p {
+	form {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	label {
 		color: $white;
 		font-weight: 400;
 		font-size: $large;
