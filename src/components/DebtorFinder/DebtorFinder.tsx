@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import './DebtorFinder.scss';
 import type { Debt } from '../../interfaces';
+import Button from '../Button/Button';
+import InputText from '../InputText/InputText';
 
 interface DebtorFinderProps {
 	findDebtor: (phrase: string) => Promise<Debt[]>;
@@ -17,10 +19,10 @@ const DebtorFinder: React.FC<DebtorFinderProps> = ({ findDebtor }) => {
 	return (
 		<div className='debtorFinder'>
 			<form onSubmit={onSubmit}>
-				<label htmlFor='email'>PODAJ NIP LUB NAZWĘ DŁUŻNIKA</label>
+				<label htmlFor='debtorInput'>PODAJ NIP LUB NAZWĘ DŁUŻNIKA</label>
 				<div className='inputContainer'>
-					<input type='text' value={inputValue} onChange={(e) => setInputValue(e.target.value)} id='email' />
-					<button type='submit'>SZUKAJ</button>
+					<InputText value={inputValue} onChange={(e) => setInputValue(e.target.value)} id='debtorInput' />
+					<Button text='SZUKAJ' type='submit' disabled={false} />
 				</div>
 			</form>
 		</div>
