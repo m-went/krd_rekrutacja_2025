@@ -1,11 +1,12 @@
 @use '@/styles/colors.scss' as *;
 @use '@/styles/fontSizes.scss' as *;
+@use '@/styles/mixins.scss' as *;
 
 .debtorFinder {
 	display: flex;
 	flex-direction: column;
 	width: 100%;
-	padding: 50px;
+	padding: 20px;
 	background-color: $darkBlue;
 
 	form {
@@ -18,13 +19,23 @@
 		color: $white;
 		font-weight: 400;
 		font-size: $large;
+		line-height: 24px;
+	}
+
+	@include tablet {
+		padding: 50px;
 	}
 }
 
 .inputContainer {
 	display: flex;
-	gap: 0;
-	height: 45px;
+	gap: 10px;
 	width: 100%;
-	max-width: 600px;
+	flex-direction: column;
+
+	@include tablet {
+		flex-direction: row;
+		gap: 0;
+		max-width: 600px;
+	}
 }

@@ -1,14 +1,34 @@
+import clearInputIcon from '/icons/clear-input.png';
 import './InputText.scss';
+import type { SetStateAction } from 'react';
 
 interface InputTextProps {
 	value: string;
 	disabled?: boolean;
-	onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+	setInputValue: React.Dispatch<SetStateAction<string>>;
 	id?: string;
+	placeholder?: string;
 }
 
-const InputText: React.FC<InputTextProps> = ({ value, disabled = false, onChange, id }) => {
-	return <input type='text' className={`input`} disabled={disabled} value={value} onChange={onChange} id={id} />;
+const InputText: React.FC<InputTextProps> = ({ value, disabled = false, setInputValue, id, placeholder }) => {
+	return (
+		<div className='inputText'>
+			<input
+				type='text'
+				className={`input`}
+				disabled={disabled}
+				value={value}
+				onChange={(e) => setInputValue(e.target.value)}
+				id={id}
+				placeholder={placeholder}
+			/>
+			{value ? (
+				<button className='clearButton' type='button' onClick={() => setInputValue('')}>
+					<img src={clearInputIcon} />
+				</button>
+			) : null}
+		</div>
+	);
 };
 
 export default InputText;

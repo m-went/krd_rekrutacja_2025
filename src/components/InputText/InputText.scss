@@ -1,4 +1,10 @@
 @use '@/styles/fontSizes.scss' as *;
+@use '@/styles/mixins.scss' as *;
+@use '@/styles/colors.scss' as *;
+
+.inputText {
+	position: relative;
+}
 
 .input {
 	width: 100%;
@@ -6,8 +12,34 @@
 	border: none;
 	font-size: $large;
 	padding-left: 10px;
+	padding-right: 30px;
+	height: 45px;
 
 	&:focus-visible {
 		outline: none;
+	}
+}
+
+.clearButton {
+	background: transparent;
+	border: none;
+	position: absolute;
+	top: 0;
+	right: 0;
+	height: 100%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	cursor: pointer;
+	padding: 0 5px;
+
+	img {
+		width: 20px;
+		height: 20px;
+		transition: all 0.1s ease-in-out;
+
+		&:hover {
+			background: radial-gradient(circle, $gray 0%, #fff 80%);
+		}
 	}
 }

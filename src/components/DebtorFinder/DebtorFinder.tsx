@@ -21,7 +21,7 @@ const DebtorFinder: React.FC<DebtorFinderProps> = ({ findDebtor }) => {
 			<form onSubmit={onSubmit}>
 				<label htmlFor='debtorInput'>PODAJ NIP LUB NAZWĘ DŁUŻNIKA</label>
 				<div className='inputContainer'>
-					<InputText value={inputValue} onChange={(e) => setInputValue(e.target.value)} id='debtorInput' />
+					<InputText value={inputValue} setInputValue={setInputValue} id='debtorInput' placeholder='Jan Kowalski' />
 					<Button text='SZUKAJ' type='submit' disabled={false} />
 				</div>
 			</form>

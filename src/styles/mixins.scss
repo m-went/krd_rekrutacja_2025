@@ -1,4 +1,4 @@
-@import './breakpoints';
+@use '@/styles/breakpoints.scss' as *;
 
 @mixin small-phone {
 	@media only screen and (min-width: $breakpoint-xs) {
