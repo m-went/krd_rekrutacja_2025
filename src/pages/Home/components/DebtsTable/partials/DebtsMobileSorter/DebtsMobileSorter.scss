@@ -1,0 +1,46 @@
+@use '@/styles/colors.scss' as *;
+@use '@/styles/mixins.scss' as *;
+@use '@/styles/fontSizes.scss' as *;
+
+.debtsTable_mobileSorter {
+	display: flex;
+	justify-content: flex-end;
+	padding: 20px;
+	width: 100%;
+	gap: 10px;
+	flex-direction: column;
+
+	label {
+		font-size: $medium;
+		font-weight: 600;
+		color: $darkBlue;
+	}
+
+	select {
+		padding: 6px 8px;
+		border: 1px solid $gray;
+		background-color: $white;
+		color: $darkBlue;
+		font-size: $medium;
+		font-weight: 400;
+		box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+	}
+
+	@include small-phone {
+		flex-direction: row;
+		align-items: center;
+
+		label {
+			margin-right: 10px;
+		}
+
+		select {
+			width: auto;
+			min-width: 180px;
+		}
+	}
+
+	@include laptop {
+		display: none;
+	}
+}

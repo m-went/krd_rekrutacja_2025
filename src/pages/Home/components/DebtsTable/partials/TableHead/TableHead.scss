@@ -1,0 +1,50 @@
+@use '@/styles/colors.scss' as *;
+@use '@/styles/mixins.scss' as *;
+@use '@/styles/fontSizes.scss' as *;
+
+.debtsTable_tableHead {
+	color: $gray;
+	cursor: pointer;
+	border: none;
+	background-color: transparent;
+	display: none;
+	font-weight: 600;
+	font-size: $extra-small;
+	text-align: left;
+	padding: 6px 0;
+	width: 100%;
+
+	@include laptop {
+		display: flex;
+		gap: 5px;
+		align-items: center;
+	}
+}
+
+.debtsTable_tableHead--active {
+	font-weight: 600;
+}
+
+.debtsTable_arrowWrapper {
+	display: inline-flex;
+	align-items: center;
+	height: 100%;
+}
+
+.debtsTable_arrowWrapper--hidden {
+	opacity: 0;
+}
+
+.debtsTable_arrow {
+	width: 9px;
+	height: 9px;
+	background: $gray;
+	transform: rotate(0deg);
+	clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+	margin-top: -1px;
+	transition: all 0.2s ease-in;
+}
+
+.debtsTable_arrow--rotated {
+	transform: rotate(180deg);
+}

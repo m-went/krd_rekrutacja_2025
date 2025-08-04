@@ -10,9 +10,12 @@
 	background-color: $darkBlue;
 
 	form {
+		max-width: 1500px;
+		margin: 0 auto;
 		display: flex;
 		flex-direction: column;
 		gap: 10px;
+		width: 100%;
 	}
 
 	label {

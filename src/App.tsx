@@ -1,5 +1,5 @@
 import HomePage from './pages/Home/HomePage';
-import './App.css';
+import './App.scss';
 
 function App() {
 	return (

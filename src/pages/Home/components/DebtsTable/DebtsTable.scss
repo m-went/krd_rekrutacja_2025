@@ -1,0 +1,79 @@
+@use '@/styles/colors.scss' as *;
+@use '@/styles/mixins.scss' as *;
+@use '@/styles/fontSizes.scss' as *;
+
+.debtsTable {
+	padding: 0 20px;
+
+	@include laptop {
+		padding: 50px;
+	}
+}
+
+.debtsTable_table {
+	width: 100%;
+	max-width: 1500px;
+	margin: 0 auto;
+
+	tr {
+		border-bottom: 1px solid $gray;
+		width: 100%;
+	}
+
+	td {
+		color: $darkBlue;
+		font-weight: 600;
+		display: block;
+		position: relative;
+		padding-top: 20px;
+		margin-bottom: 10px;
+		font-size: $medium;
+
+		&:first-child {
+			margin-top: 10px;
+		}
+
+		&::before {
+			content: attr(data-label);
+			display: inline-block;
+			left: 0;
+			top: 0;
+			font-weight: 600;
+			color: $gray;
+			margin-left: -100%;
+			width: 100%;
+			position: relative;
+			left: 100%;
+			top: -20px;
+			font-size: $small;
+		}
+	}
+
+	@include phone {
+		td {
+			padding-left: 50%;
+			padding-top: 0;
+
+			&::before {
+				left: 0;
+				top: 0;
+				font-size: $medium;
+			}
+		}
+	}
+
+	@include laptop {
+		td {
+			padding: 12px 14px;
+			display: table-cell;
+
+			&::before {
+				display: none;
+			}
+		}
+
+		th {
+			padding-left: 12px;
+		}
+	}
+}

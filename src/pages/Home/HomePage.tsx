@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { getTopDebts } from '../../api/getTopDebts';
-import DebtsTable from '../../components/DebtsTable/DebtsTable';
+import DebtsTable from './components/DebtsTable/DebtsTable';
 import type { Debt } from '../../interfaces';
-import DebtorFinder from '../../components/DebtorFinder/DebtorFinder';
 import { getFilteredDebts } from '../../api/getFilteredDebts';
+import DebtorFinder from './components/DebtorFinder/DebtorFinder';
 
 const HomePage = () => {
 	const [debts, setDebts] = useState<Debt[]>([]);

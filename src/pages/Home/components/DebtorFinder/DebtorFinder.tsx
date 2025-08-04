@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import './DebtorFinder.scss';
-import type { Debt } from '../../interfaces';
-import Button from '../Button/Button';
-import InputText from '../InputText/InputText';
+import type { Debt } from '../../../../interfaces';
+import InputText from '../../../../components/InputText/InputText';
+import Button from '../../../../components/Button/Button';
 
 interface DebtorFinderProps {
 	findDebtor: (phrase: string) => Promise<Debt[]>;
