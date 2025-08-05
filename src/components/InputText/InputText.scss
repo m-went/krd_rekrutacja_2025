@@ -18,6 +18,15 @@
 	&:focus-visible {
 		outline: none;
 	}
+
+	&:disabled {
+		background-color: $white;
+		-webkit-text-fill-color: $gray;
+	}
+
+	&:disabled:hover {
+		-webkit-text-fill-color: $gray;
+	}
 }
 
 .clearButton {
@@ -37,9 +46,18 @@
 		width: 20px;
 		height: 20px;
 		transition: all 0.1s ease-in-out;
+		filter: invert(80%) sepia(2%) saturate(0%) hue-rotate(24deg) brightness(89%) contrast(87%);
 
 		&:hover {
-			background: radial-gradient(circle, $gray 0%, #fff 80%);
+			filter: invert(19%) sepia(10%) saturate(3333%) hue-rotate(176deg) brightness(93%) contrast(94%);
+		}
+	}
+
+	&:disabled {
+		cursor: not-allowed;
+
+		img {
+			filter: invert(80%) sepia(2%) saturate(0%) hue-rotate(24deg) brightness(89%) contrast(87%);
 		}
 	}
 }

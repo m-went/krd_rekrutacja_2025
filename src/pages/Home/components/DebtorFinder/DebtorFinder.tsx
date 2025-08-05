@@ -1,19 +1,24 @@
 import { useState } from 'react';
 import './DebtorFinder.scss';
-import type { Debt } from '../../../../interfaces';
 import InputText from '../../../../components/InputText/InputText';
 import Button from '../../../../components/Button/Button';
 
 interface DebtorFinderProps {
-	findDebtor: (phrase: string) => Promise<Debt[]>;
+	findDebtor: (phrase: string) => Promise<void>;
+	isLoading: boolean;
+	loadTopDebts: () => Promise<void>;
 }
 
-const DebtorFinder: React.FC<DebtorFinderProps> = ({ findDebtor }) => {
+const DebtorFinder: React.FC<DebtorFinderProps> = ({ findDebtor, isLoading, loadTopDebts }) => {
 	const [inputValue, setInputValue] = useState('');
 
 	const onSubmit = (e: React.FormEvent) => {
 		e.preventDefault();
-		findDebtor(inputValue);
+		if (inputValue.length === 0) {
+			loadTopDebts();
+		} else {
+			findDebtor(inputValue);
+		}
 	};
 
 	return (
@@ -21,8 +26,18 @@ const DebtorFinder: React.FC<DebtorFinderProps> = ({ findDebtor }) => {
 			<form onSubmit={onSubmit}>
 				<label htmlFor='debtorInput'>PODAJ NIP LUB NAZWĘ DŁUŻNIKA</label>
 				<div className='inputContainer'>
-					<InputText value={inputValue} setInputValue={setInputValue} id='debtorInput' placeholder='Jan Kowalski' />
-					<Button text='SZUKAJ' type='submit' disabled={false} />
+					<InputText
+						disabled={isLoading}
+						value={inputValue}
+						setInputValue={setInputValue}
+						id='debtorInput'
+						placeholder='Jan Kowalski'
+						onClear={() => {
+							setInputValue('');
+							loadTopDebts();
+						}}
+					/>
+					<Button text='SZUKAJ' type='submit' disabled={isLoading} />
 				</div>
 			</form>
 		</div>

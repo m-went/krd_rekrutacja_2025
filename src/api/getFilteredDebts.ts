@@ -9,9 +9,13 @@ export const getFilteredDebts = async (data: { phrase: string }): Promise<Debt[]
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify({ phrase }),
 		});
+
+		if (!response.ok) {
+			return [];
+		}
+
 		const debts = await response.json();
 
-		console.log('filtered', debts);
 		return debts;
 	} catch (error) {
 		const errorMessage = error instanceof Error ? error.message : 'Wystąpił nieoczekiwany błąd!';

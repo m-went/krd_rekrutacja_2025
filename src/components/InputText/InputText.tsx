@@ -8,22 +8,24 @@ interface InputTextProps {
 	setInputValue: React.Dispatch<SetStateAction<string>>;
 	id?: string;
 	placeholder?: string;
+	onClear: () => void;
 }
 
-const InputText: React.FC<InputTextProps> = ({ value, disabled = false, setInputValue, id, placeholder }) => {
+const InputText: React.FC<InputTextProps> = ({ value, disabled = false, setInputValue, id, placeholder, onClear }) => {
 	return (
 		<div className='inputText'>
 			<input
 				type='text'
-				className={`input`}
+				className='input'
 				disabled={disabled}
 				value={value}
 				onChange={(e) => setInputValue(e.target.value)}
 				id={id}
 				placeholder={placeholder}
+				autoComplete='off'
 			/>
 			{value ? (
-				<button className='clearButton' type='button' onClick={() => setInputValue('')}>
+				<button className='clearButton' type='button' onClick={onClear} disabled={disabled}>
 					<img src={clearInputIcon} />
 				</button>
 			) : null}

@@ -4,29 +4,44 @@ import DebtsTable from './components/DebtsTable/DebtsTable';
 import type { Debt } from '../../interfaces';
 import { getFilteredDebts } from '../../api/getFilteredDebts';
 import DebtorFinder from './components/DebtorFinder/DebtorFinder';
+import './HomePage.scss';
 
 const HomePage = () => {
 	const [debts, setDebts] = useState<Debt[]>([]);
+	const [isLoading, setIsLoading] = useState(true);
 
 	const findDebtor = async (phrase: string) => {
-		const result = await getFilteredDebts({ phrase });
-		setDebts(result);
-		return result;
+		setIsLoading(true);
+		try {
+			const result = await getFilteredDebts({ phrase });
+			setDebts(result);
+		} catch {
+			console.log('wystapił błąd');
+		} finally {
+			setIsLoading(false);
+		}
+	};
+
+	const loadTopDebts = async () => {
+		const debts = await getTopDebts();
+		setDebts(debts);
 	};
 
 	useEffect(() => {
-		const loadDebts = async () => {
-			const debts = await getTopDebts();
-			setDebts(debts);
-		};
-
-		loadDebts();
+		setIsLoading(true);
+		try {
+			loadTopDebts();
+		} catch {
+			console.log('Wystąpił błąd');
+		} finally {
+			setIsLoading(false);
+		}
 	}, []);
 
 	return (
-		<div>
-			<DebtorFinder findDebtor={findDebtor} />
-			<DebtsTable debtsList={debts} />
+		<div className='homePage'>
+			<DebtorFinder findDebtor={findDebtor} isLoading={isLoading} loadTopDebts={loadTopDebts} />
+			<DebtsTable debtsList={debts} isLoading={isLoading} />
 		</div>
 	);
 };

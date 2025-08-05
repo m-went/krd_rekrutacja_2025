@@ -4,12 +4,14 @@ import './DebtsTable.scss';
 import { formatDate } from '../../../../utils/formatDate';
 import DebtsMobileSorter from './partials/DebtsMobileSorter/DebtsMobileSorter';
 import TableHead from './partials/TableHead/TableHead';
+import LoadingModal from '../../../../components/LoadingModal/LoadingModal';
 
 interface DebtsTableProps {
 	debtsList: Debt[];
+	isLoading: boolean;
 }
 
-const DebtsTable: React.FC<DebtsTableProps> = ({ debtsList }) => {
+const DebtsTable: React.FC<DebtsTableProps> = ({ debtsList, isLoading }) => {
 	const [activeSorter, setActiveSorter] = useState<{
 		name: PossibleSorter;
 		ascending: boolean;
@@ -73,6 +75,7 @@ const DebtsTable: React.FC<DebtsTableProps> = ({ debtsList }) => {
 
 	return (
 		<main className='debtsTable'>
+			<LoadingModal visible={isLoading} />
 			<DebtsMobileSorter changeSorter={changeSorter} />
 			<table className='debtsTable_table'>
 				<TableHead changeSorter={changeSorter} activeSorter={activeSorter} tableHeaders={tableHeaders} />
