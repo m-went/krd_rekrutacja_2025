@@ -1,7 +1,7 @@
 @use '@/styles/colors.scss' as *;
 @use '@/styles/fontSizes.scss' as *;
 
-.loadingModal {
+.loading-modal {
 	width: 100%;
 	height: 100%;
 	position: absolute;
@@ -15,12 +15,12 @@
 	transition: all 0.2s ease-in;
 }
 
-.loadingModal--visible {
+.loading-modal--visible {
 	z-index: 1;
 	display: flex;
 }
 
-.loadingModal_textWrapper {
+.loading-modal_text-wrapper {
 	padding: 50px;
 	background-color: $white;
 	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
@@ -34,7 +34,7 @@
 	}
 }
 
-.loader-dots {
+.loading-modal_loader-dots {
 	display: flex;
 	justify-content: center;
 	align-items: flex-end;

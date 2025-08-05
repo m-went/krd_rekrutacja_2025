@@ -39,7 +39,7 @@ const HomePage = () => {
 	}, []);
 
 	return (
-		<div className='homePage'>
+		<div className='home-page'>
 			<DebtorFinder findDebtor={findDebtor} isLoading={isLoading} loadTopDebts={loadTopDebts} />
 			<DebtsTable debtsList={debts} isLoading={isLoading} />
 		</div>

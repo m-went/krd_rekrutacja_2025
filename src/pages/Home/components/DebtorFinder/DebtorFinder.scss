@@ -2,7 +2,7 @@
 @use '@/styles/fontSizes.scss' as *;
 @use '@/styles/mixins.scss' as *;
 
-.debtorFinder {
+.debtor-finder {
 	display: flex;
 	flex-direction: column;
 	width: 100%;
@@ -30,7 +30,7 @@
 	}
 }
 
-.inputContainer {
+.debtor-finder_input-container {
 	display: flex;
 	gap: 10px;
 	width: 100%;

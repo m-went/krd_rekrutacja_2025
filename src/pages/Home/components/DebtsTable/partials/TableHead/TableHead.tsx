@@ -17,8 +17,8 @@ const TableHead: React.FC<TableHeadProps> = ({ changeSorter, activeSorter, table
 				{tableHeaders.map((header) => (
 					<th key={header.name}>
 						<button
-							className={`debtsTable_tableHead ${
-								header.name === activeSorter.name ? 'debtsTable_tableHead--active' : ''
+							className={`debts-table_table-head ${
+								header.name === activeSorter.name ? 'debts-table_table-head--active' : ''
 							}`}
 							onClick={() =>
 								changeSorter(`${header.name}`, header.name === activeSorter.name ? !activeSorter.ascending : true)
@@ -26,13 +26,13 @@ const TableHead: React.FC<TableHeadProps> = ({ changeSorter, activeSorter, table
 						>
 							{header.translatedName}
 							<span
-								className={`debtsTable_arrowWrapper ${
-									header.name !== activeSorter.name ? 'debtsTable_arrowWrapper--hidden' : ''
+								className={`debts-table_arrow-wrapper ${
+									header.name !== activeSorter.name ? 'debts-table_arrow-wrapper--hidden' : ''
 								}`}
 							>
 								<span
-									className={`debtsTable_arrow ${
-										!activeSorter.ascending && activeSorter.name === header.name ? 'debtsTable_arrow--rotated' : ''
+									className={`debts-table_arrow ${
+										!activeSorter.ascending && activeSorter.name === header.name ? 'debts-table_arrow--rotated' : ''
 									}`}
 								></span>
 							</span>

@@ -7,7 +7,7 @@ interface DebtsMobileSorterProps {
 
 const DebtsMobileSorter: React.FC<DebtsMobileSorterProps> = ({ changeSorter }) => {
 	return (
-		<div className='debtsTable_mobileSorter'>
+		<div className='debts-table_mobile-sorter'>
 			<label htmlFor='sorter-select'>Sortuj:</label>
 
 			<select

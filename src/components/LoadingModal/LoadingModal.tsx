@@ -6,10 +6,10 @@ interface LoadingModalProps {
 
 const LoadingModal: React.FC<LoadingModalProps> = ({ visible }) => {
 	return (
-		<div className={`loadingModal ${visible ? 'loadingModal--visible' : ''}`}>
-			<div className='loadingModal_textWrapper'>
+		<div className={`loading-modal ${visible ? 'loading-modal--visible' : ''}`}>
+			<div className='loading-modal_text-wrapper'>
 				<p>Ładowanie wyników</p>
-				<div className='loader-dots'>
+				<div className='loading-modal_loader-dots'>
 					<span></span>
 					<span></span>
 					<span></span>

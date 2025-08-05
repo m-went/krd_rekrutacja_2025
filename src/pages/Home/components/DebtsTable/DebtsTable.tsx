@@ -74,10 +74,10 @@ const DebtsTable: React.FC<DebtsTableProps> = ({ debtsList, isLoading }) => {
 	});
 
 	return (
-		<main className='debtsTable'>
+		<main className='debts-table'>
 			<LoadingModal visible={isLoading} />
 			<DebtsMobileSorter changeSorter={changeSorter} />
-			<table className='debtsTable_table'>
+			<table className='debts-table_table'>
 				<TableHead changeSorter={changeSorter} activeSorter={activeSorter} tableHeaders={tableHeaders} />
 				<tbody>
 					{sortedDebts.map((debt) => (

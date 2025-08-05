@@ -22,15 +22,15 @@ const DebtorFinder: React.FC<DebtorFinderProps> = ({ findDebtor, isLoading, load
 	};
 
 	return (
-		<div className='debtorFinder'>
+		<div className='debtor-finder'>
 			<form onSubmit={onSubmit}>
-				<label htmlFor='debtorInput'>PODAJ NIP LUB NAZWĘ DŁUŻNIKA</label>
-				<div className='inputContainer'>
+				<label htmlFor='debtor-input'>PODAJ NIP LUB NAZWĘ DŁUŻNIKA</label>
+				<div className='debtor-finder_input-container'>
 					<InputText
 						disabled={isLoading}
 						value={inputValue}
 						setInputValue={setInputValue}
-						id='debtorInput'
+						id='debtor-input'
 						placeholder='Jan Kowalski'
 						onClear={() => {
 							setInputValue('');

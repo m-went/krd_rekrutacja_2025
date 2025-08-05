@@ -2,7 +2,7 @@
 @use '@/styles/mixins.scss' as *;
 @use '@/styles/fontSizes.scss' as *;
 
-.debtsTable_tableHead {
+.debts-table_table-head {
 	color: $gray;
 	cursor: pointer;
 	border: none;
@@ -26,21 +26,21 @@
 	}
 }
 
-.debtsTable_tableHead--active {
+.debts-table_table-head--active {
 	font-weight: 600;
 }
 
-.debtsTable_arrowWrapper {
+.debts-table_arrow-wrapper {
 	display: inline-flex;
 	align-items: center;
 	height: 100%;
 }
 
-.debtsTable_arrowWrapper--hidden {
+.debts-table_arrow-wrapper--hidden {
 	opacity: 0;
 }
 
-.debtsTable_arrow {
+.debts-table_arrow {
 	width: 9px;
 	height: 9px;
 	background: $gray;
@@ -50,6 +50,6 @@
 	transition: all 0.2s ease-in;
 }
 
-.debtsTable_arrow--rotated {
+.debts-table_arrow--rotated {
 	transform: rotate(180deg);
 }

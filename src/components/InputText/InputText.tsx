@@ -13,7 +13,7 @@ interface InputTextProps {
 
 const InputText: React.FC<InputTextProps> = ({ value, disabled = false, setInputValue, id, placeholder, onClear }) => {
 	return (
-		<div className='inputText'>
+		<div className='input-text'>
 			<input
 				type='text'
 				className='input'
@@ -25,7 +25,7 @@ const InputText: React.FC<InputTextProps> = ({ value, disabled = false, setInput
 				autoComplete='off'
 			/>
 			{value ? (
-				<button className='clearButton' type='button' onClick={onClear} disabled={disabled}>
+				<button className='input-text_clear-button' type='button' onClick={onClear} disabled={disabled}>
 					<img src={clearInputIcon} />
 				</button>
 			) : null}

@@ -2,17 +2,18 @@
 @use '@/styles/mixins.scss' as *;
 @use '@/styles/fontSizes.scss' as *;
 
-.debtsTable {
+.debts-table {
 	padding: 0 20px;
 	position: relative;
 	flex: 1;
 
 	@include laptop {
 		padding: 50px;
+		padding-top: 10px;
 	}
 }
 
-.debtsTable_table {
+.debts-table_table {
 	width: 100%;
 	max-width: 1500px;
 	margin: 0 auto;
