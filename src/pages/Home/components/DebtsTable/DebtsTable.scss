@@ -25,6 +25,7 @@
 		font-weight: 600;
 		display: block;
 		position: relative;
+		padding: 0 10px;
 		padding-top: 20px;
 		margin-bottom: 10px;
 		font-size: $medium;
@@ -50,14 +51,27 @@
 	}
 
 	@include phone {
+		thead {
+			tr {
+				&:hover {
+					background-color: transparent;
+				}
+			}
+		}
+
 		td {
-			padding-left: 50%;
+			padding: 0 10px;
 			padding-top: 0;
+			padding-left: 50%;
 
 			&::before {
 				left: 0;
 				top: 0;
-				font-size: $medium;
+			}
+		}
+		tr {
+			&:hover {
+				background-color: $gray-light;
 			}
 		}
 	}
