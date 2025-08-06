@@ -2,7 +2,6 @@ import type { Debt } from '../interfaces';
 
 export const getFilteredDebts = async (data: { phrase: string }): Promise<Debt[]> => {
 	const { phrase } = data;
-
 	try {
 		const response = await fetch(`https://rekrutacja-webhosting-it.krd.pl/api/Recruitment/GetFilteredDebts`, {
 			method: 'POST',

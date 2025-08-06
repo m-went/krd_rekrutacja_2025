@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { Debt, PossibleSorter } from '../../../../interfaces';
 import './DebtsTable.scss';
 import { formatDate } from '../../../../utils/formatDate';
@@ -19,10 +19,7 @@ const DebtsTable: React.FC<DebtsTableProps> = ({ debtsList, isLoading }) => {
 		name: 'name',
 		ascending: true,
 	});
-
-	const changeSorter = (newSorter: PossibleSorter, ascending: boolean) => {
-		setActiveSorter({ name: newSorter, ascending: ascending });
-	};
+	const [sortedDebts, setSortedDebts] = useState<Debt[]>(debtsList);
 
 	const tableHeaders: { translatedName: string; name: PossibleSorter }[] = [
 		{ translatedName: 'DŁUŻNIK', name: 'name' },
@@ -31,51 +28,60 @@ const DebtsTable: React.FC<DebtsTableProps> = ({ debtsList, isLoading }) => {
 		{ translatedName: 'DATA POWSTANIA ZOBOWIĄZANIA', name: 'date' },
 	];
 
-	const sortedDebts: Debt[] = debtsList.sort((a: Debt, b: Debt) => {
-		const debtName = `${activeSorter.name}-${activeSorter.ascending ? 'asc' : 'desc'}`;
+	useEffect(() => {
+		if (!debtsList || debtsList.length === 0) return;
 
-		switch (debtName) {
-			case 'name-asc': {
-				return a.Name.localeCompare(b.Name);
-			}
+		const sorted: Debt[] = [...debtsList].sort((a: Debt, b: Debt) => {
+			const debtName = `${activeSorter.name}-${activeSorter.ascending ? 'asc' : 'desc'}`;
 
-			case 'name-desc': {
-				return b.Name.localeCompare(a.Name);
-			}
+			switch (debtName) {
+				case 'name-asc': {
+					return a.Name.localeCompare(b.Name);
+				}
 
-			case 'nip-asc': {
-				return a.NIP.localeCompare(b.NIP);
-			}
+				case 'name-desc': {
+					return b.Name.localeCompare(a.Name);
+				}
 
-			case 'nip-desc': {
-				return b.NIP.localeCompare(a.NIP);
-			}
+				case 'nip-asc': {
+					return a.NIP.localeCompare(b.NIP);
+				}
 
-			case 'value-asc': {
-				return a.Value - b.Value;
-			}
+				case 'nip-desc': {
+					return b.NIP.localeCompare(a.NIP);
+				}
 
-			case 'value-desc': {
-				return b.Value - a.Value;
-			}
+				case 'value-asc': {
+					return a.Value - b.Value;
+				}
 
-			case 'date-asc': {
-				return new Date(b.Date).getTime() - new Date(a.Date).getTime();
-			}
+				case 'value-desc': {
+					return b.Value - a.Value;
+				}
 
-			case 'date-desc': {
-				return new Date(a.Date).getTime() - new Date(b.Date).getTime();
-			}
+				case 'date-asc': {
+					return new Date(a.Date).getTime() - new Date(b.Date).getTime();
+				}
 
-			default: {
-				return a.Name.localeCompare(b.Name);
+				case 'date-desc': {
+					return new Date(b.Date).getTime() - new Date(a.Date).getTime();
+				}
+
+				default: {
+					return a.Name.localeCompare(b.Name);
+				}
 			}
-		}
-	});
+		});
+		setSortedDebts(sorted);
+	}, [activeSorter, debtsList]);
+
+	const changeSorter = (newSorter: PossibleSorter, ascending: boolean) => {
+		setActiveSorter({ name: newSorter, ascending });
+	};
 
 	return (
 		<main className='debts-table'>
-			<LoadingModal visible={isLoading} />
+			{isLoading && <LoadingModal visible={isLoading} />}
 			<DebtsMobileSorter changeSorter={changeSorter} />
 			<table className='debts-table_table'>
 				<TableHead changeSorter={changeSorter} activeSorter={activeSorter} tableHeaders={tableHeaders} />

@@ -28,14 +28,18 @@ const HomePage = () => {
 	};
 
 	useEffect(() => {
-		setIsLoading(true);
-		try {
-			loadTopDebts();
-		} catch {
-			console.log('Wystąpił błąd');
-		} finally {
-			setIsLoading(false);
-		}
+		const load = async () => {
+			setIsLoading(true);
+			try {
+				await loadTopDebts();
+			} catch {
+				console.log('Wystąpił błąd');
+			} finally {
+				setIsLoading(false);
+			}
+		};
+
+		load();
 	}, []);
 
 	return (

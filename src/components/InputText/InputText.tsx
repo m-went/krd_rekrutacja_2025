@@ -25,7 +25,13 @@ const InputText: React.FC<InputTextProps> = ({ value, disabled = false, setInput
 				autoComplete='off'
 			/>
 			{value ? (
-				<button className='input-text_clear-button' type='button' onClick={onClear} disabled={disabled}>
+				<button
+					className='input-text_clear-button'
+					type='button'
+					aria-label='clear input'
+					onClick={onClear}
+					disabled={disabled}
+				>
 					<img src={clearInputIcon} />
 				</button>
 			) : null}
