@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { getFilteredDebts } from './getFilteredDebts';
-import { mockDebts } from '../__mocks__/mockDebts';
+import { mockDebts, mockErrorResponse, mockSuccessResponse } from '../__mocks__/mockDebtsResponses';
 
 describe('getFilteredDebts', () => {
 	beforeEach(() => {
@@ -17,7 +17,7 @@ describe('getFilteredDebts', () => {
 		const phrase = 'Anna';
 		const result = await getFilteredDebts({ phrase });
 
-		expect(result).toEqual(mockDebts);
+		expect(result).toEqual(mockSuccessResponse);
 		expect(mockFetch).toHaveBeenCalledWith('https://rekrutacja-webhosting-it.krd.pl/api/Recruitment/GetFilteredDebts', {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json' },
@@ -25,16 +25,16 @@ describe('getFilteredDebts', () => {
 		});
 	});
 
-	it('returns empty array when fetch responds with not ok', async () => {
+	it('returns undefined when fetch responds with not ok', async () => {
 		const mockFetch = vi.fn().mockResolvedValue({
-			ok: false,
+			status: 405,
 			json: vi.fn(),
 		});
 		global.fetch = mockFetch;
 
 		const result = await getFilteredDebts({ phrase: 'anything' });
 
-		expect(result).toEqual([]);
+		expect(result).toEqual(mockErrorResponse);
 	});
 
 	it('throws formatted error when fetch throws Error', async () => {

@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { getTopDebts } from './getTopDebts';
-import { mockDebts } from '../__mocks__/mockDebts';
+import { mockDebts } from '../__mocks__/mockDebtsResponses';
 
 describe('getTopDebts', () => {
 	beforeEach(() => {

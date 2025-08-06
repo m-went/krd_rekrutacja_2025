@@ -1,6 +1,8 @@
 import type { Debt } from '../interfaces';
 
-export const getFilteredDebts = async (data: { phrase: string }): Promise<Debt[]> => {
+export const getFilteredDebts = async (data: {
+	phrase: string;
+}): Promise<{ debts: Debt[] | undefined; status: 200 | 405 }> => {
 	const { phrase } = data;
 	try {
 		const response = await fetch(`https://rekrutacja-webhosting-it.krd.pl/api/Recruitment/GetFilteredDebts`, {
@@ -9,13 +11,13 @@ export const getFilteredDebts = async (data: { phrase: string }): Promise<Debt[]
 			body: JSON.stringify({ phrase }),
 		});
 
-		if (!response.ok) {
-			return [];
+		if (response.status === 405) {
+			return { debts: undefined, status: 405 };
 		}
 
 		const debts = await response.json();
 
-		return debts;
+		return { debts, status: 200 };
 	} catch (error) {
 		const errorMessage = error instanceof Error ? error.message : 'Wystąpił nieoczekiwany błąd!';
 

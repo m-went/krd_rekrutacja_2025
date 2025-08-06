@@ -1,20 +1,27 @@
-import { useState } from 'react';
+import { type SetStateAction } from 'react';
 import './DebtorFinder.scss';
 import InputText from '../../../../components/InputText/InputText';
 import Button from '../../../../components/Button/Button';
+import type { Debt } from '../../../../interfaces';
 
 interface DebtorFinderProps {
-	findDebtor: (phrase: string) => Promise<void>;
+	findDebtor: (phrase: string) => Promise<{ debts: Debt[] | undefined; status: 200 | 405 } | undefined>;
 	isLoading: boolean;
 	loadTopDebts: () => Promise<void>;
+	inputValue: string;
+	setInputValue: React.Dispatch<SetStateAction<string>>;
 }
 
-const DebtorFinder: React.FC<DebtorFinderProps> = ({ findDebtor, isLoading, loadTopDebts }) => {
-	const [inputValue, setInputValue] = useState('');
-
+const DebtorFinder: React.FC<DebtorFinderProps> = ({
+	findDebtor,
+	isLoading,
+	loadTopDebts,
+	inputValue,
+	setInputValue,
+}) => {
 	const onSubmit = (e: React.FormEvent) => {
 		e.preventDefault();
-		if (inputValue.length === 0) {
+		if (inputValue === '') {
 			loadTopDebts();
 		} else {
 			findDebtor(inputValue);

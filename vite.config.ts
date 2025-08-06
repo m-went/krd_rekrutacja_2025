@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import path from 'node:path';
 /// <reference types="vitest" />
@@ -17,7 +17,7 @@ export default defineConfig({
 		setupFiles: './src/setupTests.ts',
 		coverage: {
 			include: ['src/**/*.{js,ts,tsx}'],
-			exclude: ['src/App.tsx', 'src/main.tsx', 'src/App.tsx'],
+			exclude: ['src/App.tsx', 'src/main.tsx', 'src/App.tsx', 'src/vite-env.d.ts', 'src/interfaces/index.ts'],
 		},
 	},
 });

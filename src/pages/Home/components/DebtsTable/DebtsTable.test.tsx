@@ -1,11 +1,12 @@
 import { render, screen, fireEvent } from '@testing-library/react';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import DebtsTable from './DebtsTable';
-import { mockDebts } from '../../../../__mocks__/mockDebts';
+import userEvent from '@testing-library/user-event';
+import { mockDebts } from '../../../../__mocks__/mockDebtsResponses';
 
 describe('DebtsTable', () => {
 	it('renders table with rows', () => {
-		render(<DebtsTable debtsList={mockDebts} isLoading={false} />);
+		render(<DebtsTable debtsList={mockDebts} isLoading={false} loadTopDebts={vi.fn()} setInputValue={vi.fn()} />);
 
 		expect(screen.getByText('Edward Szulc (Test)')).toBeInTheDocument();
 		expect(screen.getByText('Grażyna Mazur (Test)')).toBeInTheDocument();
@@ -14,12 +15,12 @@ describe('DebtsTable', () => {
 	});
 
 	it('renders LoadingModal when isLoading is true', () => {
-		render(<DebtsTable debtsList={mockDebts} isLoading={true} />);
+		render(<DebtsTable debtsList={mockDebts} isLoading={true} loadTopDebts={vi.fn()} setInputValue={vi.fn()} />);
 		expect(screen.getByText(/ładowanie wyników/i)).toBeInTheDocument();
 	});
 
 	it('sorts debts by name descending after clicking DŁUŻNIK header', () => {
-		render(<DebtsTable debtsList={mockDebts} isLoading={false} />);
+		render(<DebtsTable debtsList={mockDebts} isLoading={false} loadTopDebts={vi.fn()} setInputValue={vi.fn()} />);
 
 		const nameHeaderButton = screen.getByRole('button', { name: /dłużnik/i });
 
@@ -34,7 +35,7 @@ describe('DebtsTable', () => {
 	});
 
 	it('sorts debts by nip ascending after clicking NIP header', () => {
-		render(<DebtsTable debtsList={mockDebts} isLoading={false} />);
+		render(<DebtsTable debtsList={mockDebts} isLoading={false} loadTopDebts={vi.fn()} setInputValue={vi.fn()} />);
 
 		const nipHeaderButton = screen.getByRole('button', { name: /nip/i });
 		fireEvent.click(nipHeaderButton);
@@ -48,7 +49,7 @@ describe('DebtsTable', () => {
 	});
 
 	it('sorts debts by nip ascending after clicking NIP header twice', () => {
-		render(<DebtsTable debtsList={mockDebts} isLoading={false} />);
+		render(<DebtsTable debtsList={mockDebts} isLoading={false} loadTopDebts={vi.fn()} setInputValue={vi.fn()} />);
 
 		const nipButton = screen.getByRole('button', { name: /nip/i });
 		fireEvent.click(nipButton);
@@ -63,7 +64,7 @@ describe('DebtsTable', () => {
 	});
 
 	it('sorts debts by value ascending after clicking KWOTA ZADŁUŻENIA header', () => {
-		render(<DebtsTable debtsList={mockDebts} isLoading={false} />);
+		render(<DebtsTable debtsList={mockDebts} isLoading={false} loadTopDebts={vi.fn()} setInputValue={vi.fn()} />);
 
 		const valueHeaderButton = screen.getByRole('button', { name: /kwota zadłużenia/i });
 		fireEvent.click(valueHeaderButton);
@@ -77,7 +78,7 @@ describe('DebtsTable', () => {
 	});
 
 	it('sorts debts by nip ascending after clicking KWOTA ZADŁUŻENIA header twice', () => {
-		render(<DebtsTable debtsList={mockDebts} isLoading={false} />);
+		render(<DebtsTable debtsList={mockDebts} isLoading={false} loadTopDebts={vi.fn()} setInputValue={vi.fn()} />);
 
 		const valueButton = screen.getByRole('button', { name: /kwota zadłużenia/i });
 		fireEvent.click(valueButton);
@@ -92,7 +93,7 @@ describe('DebtsTable', () => {
 	});
 
 	it('sorts by date ascending after clicking DATA POWSTANIA ZOBOWIĄZANIA header', () => {
-		render(<DebtsTable debtsList={mockDebts} isLoading={false} />);
+		render(<DebtsTable debtsList={mockDebts} isLoading={false} loadTopDebts={vi.fn()} setInputValue={vi.fn()} />);
 
 		const dateButton = screen.getByRole('button', { name: /data powstania zobowiązania/i });
 		fireEvent.click(dateButton);
@@ -106,7 +107,7 @@ describe('DebtsTable', () => {
 	});
 
 	it('sorts debts by nip ascending after clicking DATA POWSTANIA ZOBOWIĄZANIA header twice', () => {
-		render(<DebtsTable debtsList={mockDebts} isLoading={false} />);
+		render(<DebtsTable debtsList={mockDebts} isLoading={false} loadTopDebts={vi.fn()} setInputValue={vi.fn()} />);
 
 		const dateButton = screen.getByRole('button', { name: /data powstania zobowiązania/i });
 		fireEvent.click(dateButton);
@@ -118,5 +119,25 @@ describe('DebtsTable', () => {
 
 		expect(firstCellRow1).toHaveTextContent('Grażyna Mazur (Test)');
 		expect(firstCellRow2).toHaveTextContent('Edward Szulc (Test)');
+	});
+
+	it('calls setInputValue("") and loadTopDebts when clearFilters button is clicked', async () => {
+		const setInputValueMock = vi.fn();
+		const loadTopDebtsMock = vi.fn().mockResolvedValue(undefined);
+
+		render(
+			<DebtsTable
+				debtsList={undefined}
+				isLoading={false}
+				setInputValue={setInputValueMock}
+				loadTopDebts={loadTopDebtsMock}
+			/>
+		);
+
+		const clearButton = screen.getByRole('button', { name: /wyczyść filtry/i });
+		await userEvent.click(clearButton);
+
+		expect(setInputValueMock).toHaveBeenCalledWith('');
+		expect(loadTopDebtsMock).toHaveBeenCalled();
 	});
 });

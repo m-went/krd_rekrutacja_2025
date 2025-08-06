@@ -2,13 +2,27 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import DebtorFinder from './DebtorFinder';
+import type { SetStateAction } from 'react';
 
 describe('DebtorFinder', () => {
 	const setup = (overrides = {}) => {
 		const findDebtor = vi.fn().mockResolvedValue(undefined);
 		const loadTopDebts = vi.fn().mockResolvedValue(undefined);
+		let inputValue = '';
+		const setInputValue = vi.fn((val: SetStateAction<string>) => {
+			inputValue = typeof val === 'function' ? val(inputValue) : val;
+		});
 
-		render(<DebtorFinder findDebtor={findDebtor} loadTopDebts={loadTopDebts} isLoading={false} {...overrides} />);
+		render(
+			<DebtorFinder
+				findDebtor={findDebtor}
+				loadTopDebts={loadTopDebts}
+				isLoading={false}
+				inputValue={inputValue}
+				setInputValue={setInputValue}
+				{...overrides}
+			/>
+		);
 
 		return { findDebtor, loadTopDebts };
 	};
@@ -19,43 +33,52 @@ describe('DebtorFinder', () => {
 		expect(screen.getByRole('button', { name: /szukaj/i })).toBeInTheDocument();
 	});
 
-	it('calls findDebtor with input value on submit', async () => {
+	it('calls loadTopDebts when inputValue is empty on submit', async () => {
+		const findDebtor = vi.fn();
+		const loadTopDebts = vi.fn();
+
+		const setInputValue = vi.fn();
+
+		render(
+			<DebtorFinder
+				findDebtor={findDebtor}
+				loadTopDebts={loadTopDebts}
+				isLoading={false}
+				inputValue=''
+				setInputValue={setInputValue}
+			/>
+		);
+
 		const user = userEvent.setup();
-		const { findDebtor } = setup();
-
-		const input = screen.getByLabelText(/podaj nip lub nazwę dłużnika/i);
-		const button = screen.getByRole('button', { name: /szukaj/i });
-
-		await user.type(input, 'Jan Kowalski');
-		await user.click(button);
-
-		expect(findDebtor).toHaveBeenCalledWith('Jan Kowalski');
-	});
-
-	it('calls loadTopDebts on submit when input is empty', async () => {
-		const user = userEvent.setup();
-		const { loadTopDebts } = setup();
-
 		const button = screen.getByRole('button', { name: /szukaj/i });
 
 		await user.click(button);
 
 		expect(loadTopDebts).toHaveBeenCalled();
+		expect(findDebtor).not.toHaveBeenCalled();
 	});
 
-	it('clears input and calls loadTopDebts when clear button is clicked', () => {
-		const { loadTopDebts } = setup();
+	it('calls setInputValue("") and loadTopDebts when onClear is triggered', () => {
+		const setInputValue = vi.fn();
+		const loadTopDebts = vi.fn();
+		const findDebtor = vi.fn();
 
-		const input = screen.getByLabelText(/podaj nip lub nazwę dłużnika/i) as HTMLInputElement;
-
-		fireEvent.change(input, { target: { value: 'Test Debtor' } });
-		expect(input.value).toBe('Test Debtor');
+		render(
+			<DebtorFinder
+				findDebtor={findDebtor}
+				loadTopDebts={loadTopDebts}
+				isLoading={false}
+				inputValue='test'
+				setInputValue={setInputValue}
+			/>
+		);
 
 		const clearButton = screen.getByRole('button', { name: /clear input/i });
+
 		fireEvent.click(clearButton);
 
+		expect(setInputValue).toHaveBeenCalledWith('');
 		expect(loadTopDebts).toHaveBeenCalled();
-		expect(input.value).toBe('');
 	});
 
 	it('disables input and button when isLoading is true', () => {

@@ -24,3 +24,13 @@ export const mockDebts: Debt[] = [
 		Value: 2000,
 	},
 ];
+
+export const mockSuccessResponse = {
+	status: 200,
+	debts: mockDebts,
+};
+
+export const mockErrorResponse = {
+	status: 405,
+	debts: undefined,
+};

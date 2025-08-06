@@ -5,7 +5,7 @@ import { getTopDebts } from '../../api/getTopDebts';
 import type { Debt } from '../../interfaces';
 import { getFilteredDebts } from '../../api/getFilteredDebts';
 import userEvent from '@testing-library/user-event';
-import { mockDebts } from '../../__mocks__/mockDebts';
+import { mockDebts } from '../../__mocks__/mockDebtsResponses';
 
 vi.mock('../../api/getTopDebts');
 vi.mock('../../api/getFilteredDebts');
@@ -53,7 +53,7 @@ describe('HomePage', () => {
 		render(<HomePage />);
 
 		await waitFor(() => {
-			expect(consoleSpy).toHaveBeenCalledWith('Wystąpił błąd');
+			expect(consoleSpy).toHaveBeenCalledWith('Wystąpił błąd podczas pobierania danych');
 		});
 
 		consoleSpy.mockRestore();
@@ -75,7 +75,7 @@ describe('HomePage', () => {
 		await userEvent.click(screen.getByRole('button', { name: /szukaj/i }));
 
 		await waitFor(() => {
-			expect(consoleSpy).toHaveBeenCalledWith('wystapił błąd');
+			expect(consoleSpy).toHaveBeenCalledWith('Wystąpił błąd podczas pobierania danych');
 		});
 
 		consoleSpy.mockRestore();
@@ -97,5 +97,29 @@ describe('HomePage', () => {
 		await userEvent.click(screen.getByRole('button', { name: /szukaj/i }));
 
 		expect(getFilteredDebts).toHaveBeenCalledWith({ phrase: 'Edward Szulc (Test)' });
+	});
+
+	it('sets debts to undefined when getFilteredDebts returns status 405', async () => {
+		(getFilteredDebts as Mock).mockResolvedValue({
+			status: 405,
+			debts: mockDebts,
+		});
+
+		render(<HomePage />);
+
+		await waitFor(() => {
+			expect(screen.queryByText(/ładowanie wyników/i)).not.toBeInTheDocument();
+		});
+
+		const input = screen.getByLabelText(/podaj nip lub nazwę dłużnika/i);
+		await userEvent.type(input, 'wrong input');
+
+		await userEvent.click(screen.getByRole('button', { name: /szukaj/i }));
+
+		await waitFor(() => {
+			mockDebts.forEach((debt) => {
+				expect(screen.queryByText(debt.Name)).not.toBeInTheDocument();
+			});
+		});
 	});
 });
